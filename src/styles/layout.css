@@ -252,7 +252,7 @@
 }
 
 .project-item {
-  padding: var(--space-6) 0;
+  padding: var(--space-6) 0 calc(var(--space-6) + 4px);
   border-top: 1px solid var(--color-border);
 }
 
@@ -490,8 +490,8 @@
   border-color: var(--color-ink-muted);
 }
 
-/* Mobile Layout (< 768px) */
-@media (max-width: 767px) {
+/* Mobile & Tablet Layout (< 900px) */
+@media (max-width: 899px) {
   .mobile-topbar {
     position: sticky;
     top: 0;

@@ -34,7 +34,7 @@
 
   /* Layout & Sizing */
   --shell-max-width: 1200px;
-  --rail-width: 420px;
+  --rail-width: clamp(280px, 34vw, 420px);
   --mobile-bar-height: 56px;
   --prose-measure: 65ch;
 
