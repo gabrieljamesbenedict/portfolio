@@ -8,31 +8,11 @@ import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
-const RAIL_STORAGE_KEY = 'portfolio-rail-collapsed';
-
-function getInitialCollapsed(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return localStorage.getItem(RAIL_STORAGE_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
-
 export function App() {
-  const [collapsed, setCollapsed] = useState<boolean>(getInitialCollapsed);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>(
     portfolioData.sections[0]?.id ?? 'about'
   );
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(RAIL_STORAGE_KEY, String(collapsed));
-    } catch {
-      // Ignore storage errors
-    }
-  }, [collapsed]);
 
   useEffect(() => {
     const sectionElements = portfolioData.sections
@@ -62,7 +42,7 @@ export function App() {
   }, []);
 
   return (
-    <div className={`app-shell${collapsed ? ' app-shell--collapsed' : ''}`}>
+    <div className="app-shell">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -89,8 +69,6 @@ export function App() {
         sections={portfolioData.sections}
         profiles={portfolioData.profiles}
         activeSection={activeSection}
-        collapsed={collapsed}
-        onToggleCollapse={() => setCollapsed((prev) => !prev)}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
       />

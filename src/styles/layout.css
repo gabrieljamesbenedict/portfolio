@@ -1,13 +1,8 @@
 /* Split-Rail Layout, Collapsible Sidebar, Mobile Drawer, and Content Sections */
 
 .app-shell {
-  --current-rail-width: var(--rail-width);
   display: flex;
   min-height: 100vh;
-}
-
-.app-shell--collapsed {
-  --current-rail-width: var(--rail-collapsed-width);
 }
 
 /* Mobile Top Bar (hidden on desktop) */
@@ -26,7 +21,7 @@
   left: 0;
   bottom: 0;
   z-index: 40;
-  width: var(--current-rail-width);
+  width: var(--rail-width);
   background-color: var(--color-rail-bg);
   border-right: 1px solid var(--color-border);
   display: flex;
@@ -34,12 +29,6 @@
   justify-content: space-between;
   padding: var(--space-6);
   overflow-y: auto;
-  transition: width var(--transition-layout), padding var(--transition-layout);
-}
-
-.sidebar--collapsed {
-  padding: var(--space-6) var(--space-2);
-  align-items: center;
 }
 
 .sidebar__top {
@@ -54,10 +43,6 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
-}
-
-.sidebar--collapsed .sidebar__header {
-  justify-content: center;
 }
 
 .sidebar__identity {
@@ -122,11 +107,6 @@
   gap: var(--space-1);
 }
 
-.sidebar--collapsed .sidebar__nav-list {
-  align-items: center;
-  gap: var(--space-2);
-}
-
 .sidebar__nav-link {
   display: flex;
   align-items: center;
@@ -142,17 +122,6 @@
     background-color var(--transition-fast);
 }
 
-.sidebar--collapsed .sidebar__nav-link {
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  margin: 0;
-  border-left: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-}
-
 .sidebar__nav-link:hover {
   color: var(--color-ink);
   background-color: var(--color-surface-subtle);
@@ -162,20 +131,6 @@
   color: var(--color-accent);
   font-weight: 500;
   border-left-color: var(--color-accent);
-}
-
-.sidebar--collapsed .sidebar__nav-link--active {
-  color: var(--color-accent);
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-accent);
-}
-
-/* Collapsed rail indicator dot/label */
-.rail-initial {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  line-height: 1;
 }
 
 /* Sidebar Direct Profile Links */
@@ -207,8 +162,7 @@
 .main-column {
   flex: 1;
   min-width: 0;
-  margin-left: var(--current-rail-width);
-  transition: margin-left var(--transition-layout);
+  margin-left: var(--rail-width);
   display: flex;
   flex-direction: column;
 }
@@ -552,15 +506,6 @@
 
   .sidebar--mobile-open {
     transform: translateX(0);
-  }
-
-  .sidebar--collapsed {
-    padding: var(--space-6);
-    align-items: stretch;
-  }
-
-  .rail-toggle--desktop {
-    display: none;
   }
 
   .mobile-close-btn {

@@ -7,7 +7,6 @@ export interface ProfileLink {
 export interface NavSection {
   id: string;
   label: string;
-  shortLabel: string;
 }
 
 export interface ProjectLink {
@@ -74,11 +73,11 @@ export const portfolioData: PortfolioData = {
     { label: 'Résumé', href: '#contact' },
   ],
   sections: [
-    { id: 'about', label: 'About Me', shortLabel: '01' },
-    { id: 'projects', label: 'Projects', shortLabel: '02' },
-    { id: 'skills', label: 'Skills', shortLabel: '03' },
-    { id: 'education', label: 'Education', shortLabel: '04' },
-    { id: 'contact', label: 'Contact Me', shortLabel: '05' },
+    { id: 'about', label: 'About Me' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'education', label: 'Education' },
+    { id: 'contact', label: 'Contact Me' },
   ],
   about: {
     lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.',

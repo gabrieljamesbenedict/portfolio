@@ -8,8 +8,6 @@ interface SidebarProps {
   sections: NavSection[];
   profiles: ProfileLink[];
   activeSection: string;
-  collapsed: boolean;
-  onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
@@ -21,8 +19,6 @@ export function Sidebar({
   sections,
   profiles,
   activeSection,
-  collapsed,
-  onToggleCollapse,
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
@@ -43,11 +39,7 @@ export function Sidebar({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen, onCloseMobile]);
 
-  const sidebarClasses = [
-    'sidebar',
-    collapsed ? 'sidebar--collapsed' : '',
-    mobileOpen ? 'sidebar--mobile-open' : '',
-  ]
+  const sidebarClasses = ['sidebar', mobileOpen ? 'sidebar--mobile-open' : '']
     .filter(Boolean)
     .join(' ');
 
@@ -64,29 +56,16 @@ export function Sidebar({
       <aside className={sidebarClasses} aria-label="Primary sidebar">
         <div className="sidebar__top">
           <div className="sidebar__header">
-            {!collapsed && (
-              <div className="sidebar__identity">
-                <a
-                  href="#about"
-                  className="sidebar__name"
-                  onClick={onCloseMobile}
-                >
-                  {name}
-                </a>
-                <p className="sidebar__role">{role}</p>
-              </div>
-            )}
-
-            <button
-              type="button"
-              className="rail-toggle rail-toggle--desktop"
-              onClick={onToggleCollapse}
-              aria-expanded={!collapsed}
-              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            >
-              <span aria-hidden="true">{collapsed ? '→' : '←'}</span>
-            </button>
+            <div className="sidebar__identity">
+              <a
+                href="#about"
+                className="sidebar__name"
+                onClick={onCloseMobile}
+              >
+                {name}
+              </a>
+              <p className="sidebar__role">{role}</p>
+            </div>
 
             <button
               ref={closeButtonRef}
@@ -99,7 +78,7 @@ export function Sidebar({
             </button>
           </div>
 
-          {!collapsed && <p className="sidebar__positioning">{positioning}</p>}
+          <p className="sidebar__positioning">{positioning}</p>
 
           <nav aria-label="Sections">
             <ul className="sidebar__nav-list">
@@ -113,15 +92,9 @@ export function Sidebar({
                         isActive ? ' sidebar__nav-link--active' : ''
                       }`}
                       aria-current={isActive ? 'location' : undefined}
-                      aria-label={collapsed ? section.label : undefined}
-                      title={collapsed ? section.label : undefined}
                       onClick={onCloseMobile}
                     >
-                      {collapsed ? (
-                        <span className="rail-initial">{section.shortLabel}</span>
-                      ) : (
-                        <span>{section.label}</span>
-                      )}
+                      <span>{section.label}</span>
                     </a>
                   </li>
                 );
@@ -130,24 +103,22 @@ export function Sidebar({
           </nav>
         </div>
 
-        {!collapsed && (
-          <div className="sidebar__footer">
-            <ul className="sidebar__profiles" aria-label="Profile links">
-              {profiles.map((profile) => (
-                <li key={profile.label}>
-                  <a
-                    href={profile.href}
-                    className="sidebar__profile-link"
-                    target={profile.external ? '_blank' : undefined}
-                    rel={profile.external ? 'noopener noreferrer' : undefined}
-                  >
-                    {profile.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <div className="sidebar__footer">
+          <ul className="sidebar__profiles" aria-label="Profile links">
+            {profiles.map((profile) => (
+              <li key={profile.label}>
+                <a
+                  href={profile.href}
+                  className="sidebar__profile-link"
+                  target={profile.external ? '_blank' : undefined}
+                  rel={profile.external ? 'noopener noreferrer' : undefined}
+                >
+                  {profile.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </aside>
     </>
   );
