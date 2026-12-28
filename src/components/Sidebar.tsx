@@ -135,6 +135,12 @@ export function Sidebar({
                   </li>
                 );
               })}
+            </ul>
+          </nav>
+
+          <div className="sidebar__group">
+            <h2 className="sidebar__group-heading">Files</h2>
+            <ul className="sidebar__nav-list">
               <li>
                 <a
                   href={resumeUrl}
@@ -146,7 +152,7 @@ export function Sidebar({
                 </a>
               </li>
             </ul>
-          </nav>
+          </div>
         </div>
 
         <div className="sidebar__footer">
