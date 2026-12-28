@@ -9,6 +9,7 @@ interface SidebarProps {
   sections: NavSection[];
   profiles: ProfileLink[];
   activeSection: string;
+  onSelectSection: (sectionId: string) => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
@@ -21,6 +22,7 @@ export function Sidebar({
   sections,
   profiles,
   activeSection,
+  onSelectSection,
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
@@ -95,7 +97,10 @@ export function Sidebar({
                         isActive ? ' sidebar__nav-link--active' : ''
                       }`}
                       aria-current={isActive ? 'location' : undefined}
-                      onClick={onCloseMobile}
+                      onClick={() => {
+                        onSelectSection(section.id);
+                        onCloseMobile();
+                      }}
                     >
                       <span>{section.label}</span>
                     </a>

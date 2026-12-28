@@ -37,8 +37,24 @@ export function App() {
       }
     );
 
+    const lastSectionId = portfolioData.sections[portfolioData.sections.length - 1]?.id;
+
+    const handleScroll = () => {
+      if (!lastSectionId) return;
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (reachedBottom) {
+        setActiveSection(lastSectionId);
+      }
+    };
+
     sectionElements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
@@ -70,6 +86,7 @@ export function App() {
         sections={portfolioData.sections}
         profiles={portfolioData.profiles}
         activeSection={activeSection}
+        onSelectSection={setActiveSection}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
       />
