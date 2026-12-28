@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { portfolioData } from './data/portfolio';
 import { Sidebar } from './components/Sidebar';
 import { About } from './components/About';
@@ -13,6 +13,22 @@ export function App() {
   const [activeSection, setActiveSection] = useState<string>(
     portfolioData.sections[0]?.id ?? 'about'
   );
+  const isClickScrollingRef = useRef<boolean>(false);
+  const clickScrollTimerRef = useRef<number | null>(null);
+
+  const handleSelectSection = (sectionId: string) => {
+    setActiveSection(sectionId);
+    isClickScrollingRef.current = true;
+
+    if (clickScrollTimerRef.current !== null) {
+      window.clearTimeout(clickScrollTimerRef.current);
+    }
+
+    clickScrollTimerRef.current = window.setTimeout(() => {
+      isClickScrollingRef.current = false;
+      clickScrollTimerRef.current = null;
+    }, 700);
+  };
 
   useEffect(() => {
     const sectionElements = portfolioData.sections
@@ -21,39 +37,47 @@ export function App() {
 
     if (sectionElements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    const lastSectionId = sectionElements[sectionElements.length - 1].id;
 
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: [0.1, 0.25, 0.5, 0.75],
-      }
-    );
+    const updateActiveSection = () => {
+      if (isClickScrollingRef.current) return;
 
-    const lastSectionId = portfolioData.sections[portfolioData.sections.length - 1]?.id;
-
-    const handleScroll = () => {
-      if (!lastSectionId) return;
       const reachedBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 24;
       if (reachedBottom) {
         setActiveSection(lastSectionId);
+        return;
       }
+
+      const readingLine = window.innerHeight * 0.25;
+      let currentId = sectionElements[0].id;
+
+      for (const el of sectionElements) {
+        if (el.getBoundingClientRect().top <= readingLine) {
+          currentId = el.id;
+        }
+      }
+
+      setActiveSection(currentId);
     };
 
-    sectionElements.forEach((el) => observer.observe(el));
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    const handleScrollEnd = () => {
+      if (clickScrollTimerRef.current !== null) {
+        window.clearTimeout(clickScrollTimerRef.current);
+        clickScrollTimerRef.current = null;
+      }
+      isClickScrollingRef.current = false;
+    };
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('scrollend', handleScrollEnd, { passive: true });
     return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('scrollend', handleScrollEnd);
+      if (clickScrollTimerRef.current !== null) {
+        window.clearTimeout(clickScrollTimerRef.current);
+      }
     };
   }, []);
 
@@ -87,7 +111,7 @@ export function App() {
         resumeUrl={portfolioData.resumeUrl}
         profiles={portfolioData.profiles}
         activeSection={activeSection}
-        onSelectSection={setActiveSection}
+        onSelectSection={handleSelectSection}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
       />
