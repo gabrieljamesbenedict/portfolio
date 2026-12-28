@@ -16,20 +16,7 @@ export function Education({ items }: EducationProps) {
               <span className="education-item__dates">{item.dates}</span>
             </div>
             <p className="education-item__school">{item.school}</p>
-            <p className="education-item__details">
-              {(() => {
-                const colonIdx = item.details.indexOf(':');
-                if (colonIdx === -1) return item.details;
-                return (
-                  <>
-                    <span className="education-item__details-label">
-                      {item.details.slice(0, colonIdx + 1)}
-                    </span>
-                    {item.details.slice(colonIdx + 1)}
-                  </>
-                );
-              })()}
-            </p>
+            <p className="education-item__details">{item.details}</p>
           </li>
         ))}
       </ul>
