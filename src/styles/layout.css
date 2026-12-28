@@ -17,7 +17,7 @@
   display: none;
 }
 
-/* Sticky Left Sidebar (within centered shell) */
+/* Sticky Left Sidebar (open editorial anchor within centered shell) */
 .sidebar {
   position: sticky;
   top: 0;
@@ -25,13 +25,11 @@
   width: var(--rail-width);
   height: 100vh;
   flex-shrink: 0;
-  background-color: var(--color-rail-bg);
-  border-right: 1px solid var(--color-border);
-  border-left: 1px solid var(--color-border);
+  background-color: transparent;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--space-6);
+  padding: var(--space-16) var(--space-8);
   overflow-y: auto;
 }
 
@@ -56,12 +54,13 @@
 }
 
 .sidebar__name {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: var(--leading-tight);
-  letter-spacing: -0.015em;
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--color-ink);
   text-decoration: none;
+  margin-bottom: var(--space-2);
 }
 
 .sidebar__name:hover {
@@ -70,7 +69,7 @@
 
 .sidebar__role {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--color-ink-muted);
 }
 
@@ -194,7 +193,7 @@
 .main-content {
   width: 100%;
   max-width: calc(var(--prose-measure) + var(--space-16));
-  padding: var(--space-12) var(--space-10) var(--space-16);
+  padding: var(--space-16) var(--space-8) var(--space-16);
 }
 
 /* Shared Section Wrapper */
@@ -526,12 +525,17 @@
     top: 0;
     left: 0;
     bottom: 0;
-    width: min(var(--rail-width), 85vw);
+    width: min(300px, 85vw);
     height: auto;
-    border-left: 0;
+    background-color: var(--color-rail-bg);
+    border-right: 1px solid var(--color-border);
     padding: var(--space-6);
     transform: translateX(-100%);
     transition: transform var(--transition-layout);
+  }
+
+  .sidebar__name {
+    font-size: var(--text-2xl);
   }
 
   .sidebar--mobile-open {
