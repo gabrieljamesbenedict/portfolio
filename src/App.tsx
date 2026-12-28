@@ -65,6 +65,7 @@ export function App() {
       <Sidebar
         name={portfolioData.name}
         role={portfolioData.role}
+        location={portfolioData.location}
         positioning={portfolioData.positioning}
         sections={portfolioData.sections}
         profiles={portfolioData.profiles}

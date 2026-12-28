@@ -38,6 +38,7 @@ export interface EducationItem {
 export interface PortfolioData {
   name: string;
   role: string;
+  location: string;
   positioning: string;
   email: string;
   profiles: ProfileLink[];
@@ -63,6 +64,7 @@ export interface PortfolioData {
 export const portfolioData: PortfolioData = {
   name: 'John Doe',
   role: 'Software Developer',
+  location: 'City, Country',
   positioning:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.',
   email: 'john.doe@example.com',

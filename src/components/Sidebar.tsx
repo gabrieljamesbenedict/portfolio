@@ -4,6 +4,7 @@ import type { NavSection, ProfileLink } from '../data/portfolio';
 interface SidebarProps {
   name: string;
   role: string;
+  location: string;
   positioning: string;
   sections: NavSection[];
   profiles: ProfileLink[];
@@ -15,6 +16,7 @@ interface SidebarProps {
 export function Sidebar({
   name,
   role,
+  location,
   positioning,
   sections,
   profiles,
@@ -65,6 +67,7 @@ export function Sidebar({
                 {name}
               </a>
               <p className="sidebar__role">{role}</p>
+              <p className="sidebar__role">{location}</p>
             </div>
 
             <button
