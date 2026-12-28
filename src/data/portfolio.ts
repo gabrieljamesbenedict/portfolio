@@ -21,6 +21,10 @@ export interface ProjectItem {
   description: string;
   links: ProjectLink[];
   stack: string[];
+  image?: {
+    src: string;
+    alt: string;
+  };
 }
 
 export interface SkillGroup {
@@ -101,6 +105,10 @@ export const portfolioData: PortfolioData = {
         { label: 'Write-up', href: 'https://example.com/alpha-notes' },
       ],
       stack: ['TypeScript', 'React', 'Vite', 'CSS'],
+      image: {
+        src: '/images/project-placeholder.jpg',
+        alt: 'Preview of Project Alpha web application',
+      },
     },
     {
       title: 'Project Beta',
@@ -113,6 +121,10 @@ export const portfolioData: PortfolioData = {
         { label: 'Write-up', href: 'https://example.com/beta-notes' },
       ],
       stack: ['Node.js', 'TypeScript', 'SQLite'],
+      image: {
+        src: '/images/project-placeholder.jpg',
+        alt: 'Preview of Project Beta CLI tool',
+      },
     },
     {
       title: 'Project Gamma',
@@ -125,6 +137,10 @@ export const portfolioData: PortfolioData = {
         { label: 'Source', href: 'https://github.com/example/gamma' },
       ],
       stack: ['HTML', 'CSS', 'JavaScript'],
+      image: {
+        src: '/images/project-placeholder.jpg',
+        alt: 'Preview of Project Gamma static site',
+      },
     },
   ],
   skills: [

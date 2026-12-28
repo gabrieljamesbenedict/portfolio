@@ -7,7 +7,7 @@ interface EducationProps {
 
 export function Education({ items }: EducationProps) {
   return (
-    <Section id="education" heading="Education">
+    <Section id="education" heading="Education" index="04">
       <ul className="education-list">
         {items.map((item) => (
           <li key={`${item.school}-${item.degree}`} className="education-item">

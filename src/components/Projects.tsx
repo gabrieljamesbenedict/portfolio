@@ -7,17 +7,16 @@ interface ProjectsProps {
 
 export function Projects({ items }: ProjectsProps) {
   return (
-    <Section id="projects" heading="Projects">
+    <Section id="projects" heading="Projects" index="02">
       <ul className="project-list">
         {items.map((project) => (
           <li key={project.title} className="project-item">
-            <div className="project-item__header">
-              <h3 className="project-item__title">{project.title}</h3>
-              <span className="project-item__year">{project.year}</span>
-            </div>
-            <p className="project-item__context">{project.context}</p>
-            <p className="project-item__description">{project.description}</p>
-            <div className="project-item__meta">
+            <div className="project-item__body">
+              <div className="project-item__header">
+                <h3 className="project-item__title">{project.title}</h3>
+              </div>
+              <p className="project-item__context">{project.context}</p>
+              <p className="project-item__description">{project.description}</p>
               <div className="project-item__links">
                 {project.links.map((link) => (
                   <a
@@ -30,14 +29,17 @@ export function Projects({ items }: ProjectsProps) {
                   </a>
                 ))}
               </div>
-              <ul className="project-item__tags" aria-label="Tech stack">
-                {project.stack.map((tag) => (
-                  <li key={tag} className="project-item__tag">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
             </div>
+            {project.image && (
+              <div className="project-item__media">
+                <img
+                  className="project-item__thumb"
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  loading="lazy"
+                />
+              </div>
+            )}
           </li>
         ))}
       </ul>
