@@ -11,7 +11,7 @@ export function Contact({ prompt, email, profiles }: ContactProps) {
   const secondaryProfiles = profiles.filter((p) => p.label !== 'Email');
 
   return (
-    <Section id="contact" heading="Contact Me">
+    <Section id="contact" heading="Contact Me" index="05">
       <p className="contact__text">{prompt}</p>
       <a href={`mailto:${email}`} className="contact__email">
         {email}

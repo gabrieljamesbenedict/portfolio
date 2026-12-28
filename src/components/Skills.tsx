@@ -7,7 +7,7 @@ interface SkillsProps {
 
 export function Skills({ groups }: SkillsProps) {
   return (
-    <Section id="skills" heading="Skills">
+    <Section id="skills" heading="Skills" index="03">
       <dl className="skills-list">
         {groups.map((group) => (
           <div key={group.category} className="skills-row">
