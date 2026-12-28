@@ -143,19 +143,25 @@
 .sidebar__profiles {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .sidebar__profile-link {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
   color: var(--color-ink-muted);
   text-decoration: none;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .sidebar__profile-link:hover {
   color: var(--color-accent);
-  text-decoration: underline;
+  background-color: var(--color-surface-subtle);
 }
 
 /* Main Content Column */

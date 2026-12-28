@@ -72,7 +72,6 @@ export const portfolioData: PortfolioData = {
     { label: 'GitHub', href: 'https://github.com/example', external: true },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/example', external: true },
     { label: 'Email', href: 'mailto:john.doe@example.com' },
-    { label: 'Résumé', href: '#contact' },
   ],
   sections: [
     { id: 'about', label: 'About Me' },
