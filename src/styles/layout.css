@@ -371,14 +371,14 @@
 .skills-row__category {
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--color-ink);
+  color: var(--color-ink-muted);
 }
 
 .skills-row__items {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   line-height: 1.7;
-  color: var(--color-ink-muted);
+  color: var(--color-ink);
 }
 
 /* Education Section */
