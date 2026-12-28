@@ -1,0 +1,114 @@
+import { useEffect, useState } from 'react';
+import { portfolioData } from './data/portfolio';
+import { Sidebar } from './components/Sidebar';
+import { About } from './components/About';
+import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
+import { Education } from './components/Education';
+import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
+
+const RAIL_STORAGE_KEY = 'portfolio-rail-collapsed';
+
+function getInitialCollapsed(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return localStorage.getItem(RAIL_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function App() {
+  const [collapsed, setCollapsed] = useState<boolean>(getInitialCollapsed);
+  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
+  const [activeSection, setActiveSection] = useState<string>(
+    portfolioData.sections[0]?.id ?? 'about'
+  );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(RAIL_STORAGE_KEY, String(collapsed));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [collapsed]);
+
+  useEffect(() => {
+    const sectionElements = portfolioData.sections
+      .map((s) => document.getElementById(s.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sectionElements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: [0.1, 0.25, 0.5, 0.75],
+      }
+    );
+
+    sectionElements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className={`app-shell${collapsed ? ' app-shell--collapsed' : ''}`}>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
+      <header className="mobile-topbar">
+        <a href="#about" className="mobile-topbar__name">
+          {portfolioData.name}
+        </a>
+        <button
+          type="button"
+          className="rail-toggle"
+          onClick={() => setMobileOpen(true)}
+          aria-expanded={mobileOpen}
+          aria-label="Open navigation menu"
+        >
+          <span aria-hidden="true">≡</span>
+        </button>
+      </header>
+
+      <Sidebar
+        name={portfolioData.name}
+        role={portfolioData.role}
+        positioning={portfolioData.positioning}
+        sections={portfolioData.sections}
+        profiles={portfolioData.profiles}
+        activeSection={activeSection}
+        collapsed={collapsed}
+        onToggleCollapse={() => setCollapsed((prev) => !prev)}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
+      />
+
+      <div className="main-column">
+        <main id="main-content" className="main-content" tabIndex={-1}>
+          <About data={portfolioData.about} />
+          <Projects items={portfolioData.projects} />
+          <Skills groups={portfolioData.skills} />
+          <Education items={portfolioData.education} />
+          <Contact
+            prompt={portfolioData.contact.prompt}
+            email={portfolioData.email}
+            profiles={portfolioData.profiles}
+          />
+          <Footer data={portfolioData.footer} />
+        </main>
+      </div>
+    </div>
+  );
+}
