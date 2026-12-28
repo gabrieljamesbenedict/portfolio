@@ -84,6 +84,7 @@ export function App() {
         location={portfolioData.location}
         positioning={portfolioData.positioning}
         sections={portfolioData.sections}
+        resumeUrl={portfolioData.resumeUrl}
         profiles={portfolioData.profiles}
         activeSection={activeSection}
         onSelectSection={setActiveSection}

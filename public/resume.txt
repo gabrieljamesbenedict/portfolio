@@ -1,0 +1,16 @@
+John Doe
+Software Developer | City, Country
+Email: john.doe@example.com
+
+EDUCATION
+B.S. in Computer Science — State University (2022 – 2026)
+
+SKILLS
+Languages: TypeScript, JavaScript, HTML, CSS, SQL
+Frontend: React, Vite, Semantic HTML, Accessibility (WCAG)
+Tools & Workflow: Git, GitHub, VS Code, Node.js, npm
+
+PROJECTS
+Project Alpha (2026) — Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Project Beta (2026) — Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Project Gamma (2025) — Lorem ipsum dolor sit amet, consectetur adipiscing elit.

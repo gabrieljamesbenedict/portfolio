@@ -33,6 +33,7 @@ interface SidebarProps {
   location: string;
   positioning: string;
   sections: NavSection[];
+  resumeUrl: string;
   profiles: ProfileLink[];
   activeSection: string;
   onSelectSection: (sectionId: string) => void;
@@ -46,6 +47,7 @@ export function Sidebar({
   location,
   positioning,
   sections,
+  resumeUrl,
   profiles,
   activeSection,
   onSelectSection,
@@ -133,6 +135,16 @@ export function Sidebar({
                   </li>
                 );
               })}
+              <li>
+                <a
+                  href={resumeUrl}
+                  className="sidebar__nav-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Résumé</span>
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

@@ -41,6 +41,7 @@ export interface PortfolioData {
   location: string;
   positioning: string;
   email: string;
+  resumeUrl: string;
   profiles: ProfileLink[];
   sections: NavSection[];
   about: {
@@ -68,6 +69,7 @@ export const portfolioData: PortfolioData = {
   positioning:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.',
   email: 'john.doe@example.com',
+  resumeUrl: '/resume.txt',
   profiles: [
     { label: 'GitHub', href: 'https://github.com/example', external: true },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/example', external: true },
