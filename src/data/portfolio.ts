@@ -100,9 +100,8 @@ export const portfolioData: PortfolioData = {
       description:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
       links: [
-        { label: 'Live Demo', href: 'https://example.com/alpha' },
+        { label: 'Live', href: 'https://example.com/alpha' },
         { label: 'Source', href: 'https://github.com/example/alpha' },
-        { label: 'Write-up', href: 'https://example.com/alpha-notes' },
       ],
       stack: ['TypeScript', 'React', 'Vite', 'CSS'],
       image: {
@@ -118,7 +117,6 @@ export const portfolioData: PortfolioData = {
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
       links: [
         { label: 'Source', href: 'https://github.com/example/beta' },
-        { label: 'Write-up', href: 'https://example.com/beta-notes' },
       ],
       stack: ['Node.js', 'TypeScript', 'SQLite'],
       image: {
@@ -133,7 +131,7 @@ export const portfolioData: PortfolioData = {
       description:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Excepteur sint occaecat cupidatat non proident.',
       links: [
-        { label: 'Live Demo', href: 'https://example.com/gamma' },
+        { label: 'Live', href: 'https://example.com/gamma' },
         { label: 'Source', href: 'https://github.com/example/gamma' },
       ],
       stack: ['HTML', 'CSS', 'JavaScript'],
