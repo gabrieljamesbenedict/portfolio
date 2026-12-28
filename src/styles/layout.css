@@ -3,6 +3,9 @@
 .app-shell {
   display: flex;
   min-height: 100vh;
+  width: 100%;
+  max-width: var(--shell-max-width);
+  margin: 0 auto;
 }
 
 /* Mobile Top Bar (hidden on desktop) */
@@ -14,16 +17,17 @@
   display: none;
 }
 
-/* Fixed Left Sidebar */
+/* Sticky Left Sidebar (within centered shell) */
 .sidebar {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  bottom: 0;
   z-index: 40;
   width: var(--rail-width);
+  height: 100vh;
+  flex-shrink: 0;
   background-color: var(--color-rail-bg);
   border-right: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -183,7 +187,6 @@
 .main-column {
   flex: 1;
   min-width: 0;
-  margin-left: var(--rail-width);
   display: flex;
   flex-direction: column;
 }
@@ -519,7 +522,13 @@
   }
 
   .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
     width: min(var(--rail-width), 85vw);
+    height: auto;
+    border-left: 0;
     padding: var(--space-6);
     transform: translateX(-100%);
     transition: transform var(--transition-layout);
