@@ -73,7 +73,7 @@ export const portfolioData: PortfolioData = {
   positioning:
     "I build practical software to solve problems I experience; sometimes I build games for fun.",
   email: "gjbmloslos@gmail.com",
-  resumeUrl: "/resume.txt",
+  resumeUrl: "./resume.txt",
   profiles: [
     { label: "GitHub", href: "https://github.com/gabrieljamesbenedict", external: true },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/gjbmloslos/", external: true },
