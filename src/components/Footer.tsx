@@ -8,13 +8,13 @@ interface FooterProps {
 export function Footer({ data }: FooterProps) {
   return (
     <footer className="site-footer">
-      <div className="site-footer__info">
-        <span>{data.buildNote}</span>
+      <span className="site-footer__note">{data.buildNote}</span>
+      <div className="site-footer__actions">
         <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer">
           {data.sourceLabel}
         </a>
+        <ThemeToggle />
       </div>
-      <ThemeToggle />
     </footer>
   );
 }
